@@ -42,7 +42,6 @@ public class FunctionalProgrammingTest {
      */
     @Test
     public void produce3() {
-        // 구독을 해야 실행됨.
         Flux<Integer> flux = Flux.create(sink -> {
             for (int i = 1; i <= 9; i++) {
                 sink.next(i);
@@ -51,9 +50,7 @@ public class FunctionalProgrammingTest {
             sink.complete();
         });
 
-        flux.subscribe(data -> System.out.println("WebFlux가 구독중!!" + data));
-
-        System.out.println("Netty 이벤트 루프로 스레드 복귀!!!");
+        flux.subscribe(data -> System.out.println("WebFlux가 구독중!!" + data)); // 구독을 해야 실행됨.
     }
 
     @Test

@@ -1,0 +1,18 @@
+package kr.co.vendys.vone.webfluxstudy.model.llmclient.gemini.request;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+@AllArgsConstructor
+@Getter
+@Setter
+public class GeminiGenerationConfigDto {
+
+    private String responseMimeType;
+
+    public GeminiGenerationConfigDto() {
+        this.responseMimeType = "application/json";
+    }
+
+}

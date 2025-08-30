@@ -5,7 +5,6 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 import org.junit.jupiter.api.Test;
 import reactor.core.publisher.Flux;
-import reactor.core.scheduler.Schedulers;
 
 @SpringBootTest
 public class WebClientTest {

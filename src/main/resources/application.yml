@@ -4,3 +4,13 @@ spring:
 
 server:
   port: 9999
+
+logging:
+  level:
+    root: INFO
+
+llm:
+  gpt:
+    key: your-key
+  gemini:
+    key: your-key

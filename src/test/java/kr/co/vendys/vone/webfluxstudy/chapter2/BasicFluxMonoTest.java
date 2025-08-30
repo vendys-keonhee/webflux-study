@@ -1,8 +1,5 @@
 package kr.co.vendys.vone.webfluxstudy.chapter2;
 
-import org.springframework.boot.test.context.SpringBootTest;
-
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -11,7 +8,6 @@ public class BasicFluxMonoTest {
 
     @Test
     void test1() {
-        // 1. 빈 함수로부터 시작 2. 데이터로 부터 시작
         Flux.<Integer>just(1, 2, 3, 4, 5)
                 .map(data -> data * 2)
                 .filter(data -> data % 4 == 0)

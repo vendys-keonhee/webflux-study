@@ -8,12 +8,64 @@ import org.springframework.web.bind.annotation.RestController;
 import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 
 @RestController
 @Slf4j
 public class ReactiveProgrammingExampleController {
+
+    @GetMapping("/reactive/onenine/list222")
+    public Mono<List<Integer>> produce222() {
+
+        Mono<List<Integer>> mono = Mono.fromCallable(() -> {
+            List<Integer> sink = new ArrayList<>();
+
+            System.out.println("current thread: " + Thread.currentThread().getName());
+
+            for (int i = 1; i <= 9; i++) {
+
+                System.out.println("i = " + i);
+
+                try {
+
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+
+                }
+
+                sink.add(i);
+            }
+
+            return sink;
+        }).subscribeOn(Schedulers.boundedElastic());
+
+        System.out.println("current thread: " + Thread.currentThread().getName());
+        System.out.println("Netty Event Loop Thread로 복귀!");
+
+        return mono;
+    }
+
+
+    @GetMapping("/reactive/onenine/list111")
+    public Mono<List<Integer>> produce111() {
+
+        return Mono.fromCallable(() -> {
+            List<Integer> sink = new ArrayList<>();
+
+            for (int i = 1; i <= 9; i++) {
+                try {
+
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+
+                }
+
+                sink.add(i);
+            }
+
+            return sink;
+        }).subscribeOn(Schedulers.boundedElastic());
+    }
 
     // 1~9까지 출력
     @GetMapping("/reactive/onenine/list")
